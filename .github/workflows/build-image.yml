@@ -20,9 +20,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Login Docker
-        uses: docker login -u landetaedwin -p ${{ secrets.DOCKERHUB_PAT }}
+        env:
+          DOCKERHUB_PAT: ${{ secrets.DOCKERHUB_PAT }}
+        run: printf '%s' "$DOCKERHUB_PAT" | docker login --username landetaedwin --password-stdin
+
       - name: Construir imagen Docker
-        run: docker build --tag "landetaedwin/mi-segunda-imagen:${github.run_id}" .
+        run: docker build --tag "landetaedwin/mi-segunda-imagen:${GITHUB_RUN_ID}" .
+
       - name: Push imagen Docker
-        run: docker push "landetaedwin/mi-segunda-imagen:${github.run_id}"  
+        run: docker push "landetaedwin/mi-segunda-imagen:${GITHUB_RUN_ID}"
 
