@@ -3,6 +3,12 @@
 Servidor HTTP en Python que responde a peticiones GET con `hola mundo`.
 Utiliza la biblioteca estándar de Python, sin dependencias adicionales.
 
+El endpoint `GET /hola` responde con `chao` (HTTP 200, texto plano):
+
+```sh
+curl http://localhost:8080/hola
+```
+
 ## Ejecutar con Python
 
 ```sh
