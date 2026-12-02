@@ -19,6 +19,10 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-
+      - name: Login Docker
+        uses: docker login -u landetaedwin -p ${{ secrets.DOCKERHUB_PAT }}
       - name: Construir imagen Docker
-        run: docker build --tag "hola-mundo:${GITHUB_SHA}" .
+        run: docker build --tag "landetaedwin/mi-segunda-imagen:${github.run_id}" .
+      - name: Push imagen Docker
+        run: docker push "landetaedwin/mi-segunda-imagen:${github.run_id}"  
+
