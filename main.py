@@ -11,7 +11,6 @@ class HolaMundoHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-
 if __name__ == "__main__":
     server = ThreadingHTTPServer(("0.0.0.0", 8080), HolaMundoHandler)
     print("Servidor HTTP escuchando en el puerto 8080", flush=True)
