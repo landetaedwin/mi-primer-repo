@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mi-segunda-imagen
+  namespace: vm-alumno-27
+  labels:
+    app: mi-segunda-imagen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mi-segunda-imagen
+  template:
+    metadata:
+      labels:
+        app: mi-segunda-imagen
+    spec:
+      containers:
+        - name: mi-segunda-imagen
+          image: "landetaedwin/mi-segunda-imagen:47953303107"
+          ports:
+            - containerPort: 8080
