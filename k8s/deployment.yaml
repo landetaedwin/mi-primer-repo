@@ -19,4 +19,4 @@ spec:
         - name: mi-segunda-imagen
           image: "landetaedwin/mi-segunda-imagen:47953303107"
           ports:
-            - containerPort: 8080
+            - containerPort: 8000
