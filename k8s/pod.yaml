@@ -9,6 +9,6 @@ spec:
   containers:
     - name: mi-segunda-imagen
       # Sustituir la expresion por el ID de ejecucion antes de aplicar el manifiesto.
-      image: "edisonpaul4/mi-segunda-imagen:${{ github.run_id }}"
+      image: "landetaedwin/mi-segunda-imagen:${{ github.run_id }}"
       ports:
         - containerPort: 8080
