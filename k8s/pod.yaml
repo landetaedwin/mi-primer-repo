@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mi-segunda-imagen
+  namespace: vm-alumno-27
+  labels:
+    app: mi-segunda-imagen
+spec:
+  containers:
+    - name: mi-segunda-imagen
+      # Sustituir la expresion por el ID de ejecucion antes de aplicar el manifiesto.
+      image: "edisonpaul4/mi-segunda-imagen:${{ github.run_id }}"
+      ports:
+        - containerPort: 8080

@@ -25,8 +25,7 @@ jobs:
         run: printf '%s' "$DOCKERHUB_PAT" | docker login --username landetaedwin --password-stdin
 
       - name: Construir imagen Docker
-        run: docker build --tag "landetaedwin/mi-segunda-imagen:${GITHUB_RUN_ID}" .
+        run: docker build --tag "landetaedwin/mi-segunda-imagen:${{ github.run_id }}" .
 
       - name: Push imagen Docker
-        run: docker push "landetaedwin/mi-segunda-imagen:${GITHUB_RUN_ID}"
-
+        run: docker push "landetaedwin/mi-segunda-imagen:${{ github.run_id }}"
