@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: mi-segunda-imagen
-  namespace: vm-alumno-27
+  namespace: landetaedwin-dev
   labels:
     app: mi-segunda-imagen
 spec:

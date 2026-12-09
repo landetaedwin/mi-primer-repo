@@ -26,7 +26,7 @@ actualiza su etiqueta en `k8s/deployment.yaml` y aplica el manifiesto:
 
 ```sh
 kubectl apply -f k8s/deployment.yaml
-kubectl rollout status deployment/mi-segunda-imagen -n vm-alumno-27
+kubectl rollout status deployment/mi-segunda-imagen -n landetaedwin-dev
 ```
 
 ## Ejecutar con Python

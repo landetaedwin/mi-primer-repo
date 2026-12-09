@@ -2,7 +2,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: mi-segunda-imagen-hpa
-  namespace: vm-alumno-27
+  namespace: landetaedwin-dev
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
