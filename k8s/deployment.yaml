@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: mi-segunda-imagen
-          image: "landetaedwin/mi-segunda-imagen:47953303107"
+          image: "landetaedwin/mi-segunda-imagen:48194448681"
           envFrom:
             - configMapRef:
                 name: mi-segunda-imagen-config
