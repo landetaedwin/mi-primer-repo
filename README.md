@@ -9,6 +9,26 @@ El endpoint `GET /hola` responde con `chao` (HTTP 200, texto plano):
 curl http://localhost:8080/hola
 ```
 
+El endpoint `GET /liveness` responde con `ok` (HTTP 200) cuando el servidor
+puede atender peticiones:
+
+```sh
+curl http://localhost:8080/liveness
+```
+
+El Deployment consulta este endpoint en el puerto `8080` mediante un
+`livenessProbe`: comienza tras 5 segundos, consulta cada 10 segundos y permite
+2 segundos por respuesta. Tras 3 fallos consecutivos, Kubernetes reinicia el
+contenedor.
+
+Para desplegar cambios en Python, construye y publica una nueva imagen,
+actualiza su etiqueta en `k8s/deployment.yaml` y aplica el manifiesto:
+
+```sh
+kubectl apply -f k8s/deployment.yaml
+kubectl rollout status deployment/mi-segunda-imagen -n vm-alumno-27
+```
+
 ## Ejecutar con Python
 
 ```sh

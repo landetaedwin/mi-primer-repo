@@ -18,6 +18,9 @@ spec:
       containers:
         - name: mi-segunda-imagen
           image: "landetaedwin/mi-segunda-imagen:47953303107"
+          envFrom:
+            - configMapRef:
+                name: mi-segunda-imagen-config
           resources:
             requests:
               cpu: "500m"
@@ -27,3 +30,11 @@ spec:
               memory: "2Gi"
           ports:
             - containerPort: 8000
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
